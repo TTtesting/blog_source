@@ -1,0 +1,8 @@
+<view class="page">
+  <view class="card">
+    <view class="section-title first">用户协议</view>
+    <view class="p">欢迎使用宠物油画定制服务。您上传宠物照片后，我们将生成油画风格预览，并在您确认下单、支付成功后安排印刷装框与配送。</view>
+    <view class="p">预览图仅供确认构图与风格，最终以印刷装框实物为准。因物流、印刷批次产生的轻微色差属于正常工艺范围。</view>
+    <view class="p">未支付订单可自行取消。已进入制作的订单如需变更，请联系客服。</view>
+  </view>
+</view>

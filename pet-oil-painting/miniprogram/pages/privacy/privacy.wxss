@@ -1,0 +1,2 @@
+.first { margin-top: 0; }
+.p { line-height: 1.7; margin-bottom: 16rpx; color: #e6d3b8; }

@@ -1,0 +1,27 @@
+<view class="page">
+  <image class="thumb" src="{{previewUrl}}" mode="aspectFill" />
+
+  <view class="section-title">选择尺寸</view>
+  <view class="chips">
+    <view class="chip {{sizeId === item.id ? 'active' : ''}}" wx:for="{{sizes}}" wx:key="id" data-id="{{item.id}}" bindtap="selectSize">{{item.name}}</view>
+  </view>
+
+  <view class="section-title">装框选项</view>
+  <view class="chips">
+    <view class="chip {{frameId === item.id ? 'active' : ''}}" wx:for="{{frames}}" wx:key="id" data-id="{{item.id}}" bindtap="selectFrame">{{item.name}}</view>
+  </view>
+
+  <view class="price card">应付 <text class="gold">¥{{priceYuan}}</text></view>
+
+  <view class="section-title">收货地址</view>
+  <view class="card" bindtap="chooseAddress">
+    <view wx:if="{{address.name}}">{{address.name}} {{address.phone}}</view>
+    <view wx:if="{{address.name}}" class="muted">{{address.region}} {{address.detail}}</view>
+    <view wx:else class="muted">点击选择微信收货地址</view>
+  </view>
+
+  <view class="section-title">备注</view>
+  <input class="remark card" placeholder="可选，如宠物名字" value="{{remark}}" bindinput="onRemark" />
+
+  <button class="btn-primary pay" bindtap="pay" loading="{{paying}}">立即支付</button>
+</view>

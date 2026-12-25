@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="profile card">
+    <image class="avatar" src="{{user.avatar || '/assets/cases/corgi-after.jpg'}}" />
+    <view>
+      <view>{{user.nickname || '油画藏家'}}</view>
+      <view class="muted">微信授权后展示头像昵称</view>
+    </view>
+  </view>
+  <view class="menu card" bindtap="goOrders">我的订单</view>
+  <view class="menu card" bindtap="goAddress">我的地址</view>
+  <view class="menu card" bindtap="contact">客服微信：pet-oil-care</view>
+  <view class="menu card" bindtap="goAgreement">用户协议</view>
+  <view class="menu card" bindtap="goPrivacy">隐私政策</view>
+</view>

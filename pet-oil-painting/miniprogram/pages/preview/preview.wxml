@@ -1,0 +1,14 @@
+<view class="page">
+  <swiper class="preview" indicator-dots="{{results.length > 1}}">
+    <swiper-item wx:for="{{results}}" wx:key="url">
+      <image src="{{item.url}}" mode="aspectFit" bindtap="previewImage" />
+    </swiper-item>
+  </swiper>
+  <view class="muted note">最终以印刷装框实物为准</view>
+  <view class="muted">今日剩余免费生成 {{remaining}} 次</view>
+  <view class="actions">
+    <button class="btn-ghost" bindtap="regenerate">重新生成</button>
+    <button class="btn-ghost" bindtap="saveAlbum">保存到相册</button>
+    <button class="btn-primary" bindtap="goCheckout">满意，去下单</button>
+  </view>
+</view>

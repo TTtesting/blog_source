@@ -1,0 +1,13 @@
+.banner { height: 420rpx; border-radius: 24rpx; overflow: hidden; }
+.banner-img { width: 100%; height: 420rpx; }
+.banner-caption {
+  position: absolute; left: 24rpx; bottom: 24rpx;
+  background: rgba(26,20,16,0.62); padding: 8rpx 16rpx; border-radius: 999rpx; font-size: 24rpx;
+}
+.hero { margin-top: 24rpx; }
+.brand { font-size: 40rpx; letter-spacing: 0.06em; margin-bottom: 8rpx; }
+.start { margin-top: 28rpx; }
+.cases { display: flex; flex-direction: column; gap: 20rpx; }
+.pair { display: flex; gap: 12rpx; }
+.pair image { width: 50%; height: 280rpx; border-radius: 12rpx; background: #2c221b; }
+.case-meta { display: flex; justify-content: space-between; margin-top: 12rpx; font-size: 26rpx; }
