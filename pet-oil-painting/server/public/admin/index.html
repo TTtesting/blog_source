@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>宠物油画 · 订单后台</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; font-family: "WenQuanYi Micro Hei", sans-serif; background: #16110d; color: #f3e6d0; }
+    header { padding: 20px 24px; border-bottom: 1px solid #3a2c22; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    h1 { font-size: 20px; margin: 0; letter-spacing: 0.08em; }
+    input, select, button { background: #241b15; color: #f3e6d0; border: 1px solid #6b5340; border-radius: 8px; padding: 8px 10px; }
+    button { cursor: pointer; background: #8a6232; border-color: #c9a227; }
+    main { padding: 20px 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid #3a2c22; padding: 10px 8px; text-align: left; vertical-align: top; }
+    img { width: 72px; height: 96px; object-fit: cover; border-radius: 6px; }
+    .muted { color: #b9a48a; }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>宠物油画订单后台</h1>
+    <input id="token" placeholder="管理员 Token" />
+    <select id="status">
+      <option value="">全部状态</option>
+      <option value="pending_pay">待支付</option>
+      <option value="making">制作中</option>
+      <option value="shipped">已发货</option>
+      <option value="completed">已完成</option>
+      <option value="cancelled">已取消</option>
+    </select>
+    <button id="refresh">刷新</button>
+    <button id="export">导出 CSV</button>
+    <span class="muted" id="hint">本地默认 Token：dev-admin</span>
+  </header>
+  <main>
+    <table>
+      <thead>
+        <tr>
+          <th>预览</th><th>订单</th><th>商品</th><th>收货</th><th>状态</th><th>发货</th>
+        </tr>
+      </thead>
+      <tbody id="list"></tbody>
+    </table>
+  </main>
+  <script>
+    const tokenInput = document.getElementById('token');
+    tokenInput.value = localStorage.getItem('adminToken') || 'dev-admin';
+    const statusMap = { pending_pay: '待支付', making: '制作中', shipped: '已发货', completed: '已完成', cancelled: '已取消' };
+
+    async function api(path, options = {}) {
+      const token = tokenInput.value.trim();
+      localStorage.setItem('adminToken', token);
+      const res = await fetch(path, {
+        ...options,
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token, ...(options.headers || {}) },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || '请求失败');
+      return data;
+    }
+
+    async function load() {
+      const status = document.getElementById('status').value;
+      const data = await api('/admin/api/orders' + (status ? `?status=${status}` : ''));
+      const tbody = document.getElementById('list');
+      tbody.innerHTML = data.orders.map((order) => `
+        <tr>
+          <td><img src="${order.previewUrl}" alt="" /></td>
+          <td>${order.id}<div class="muted">${order.createdAt}</div></td>
+          <td>${order.sizeName}<br/>${order.frameName}<br/>¥${order.priceYuan}<div class="muted">${order.remark || ''}</div></td>
+          <td>${order.address.name} ${order.address.phone}<br/>${order.address.region} ${order.address.detail}</td>
+          <td>${statusMap[order.status] || order.status}<div class="muted">${order.trackingNo || ''}</div></td>
+          <td class="row-actions">
+            <input data-track="${order.id}" placeholder="物流单号" value="${order.trackingNo || ''}" />
+            <button data-ship="${order.id}">标记发货</button>
+            <button data-complete="${order.id}">完成</button>
+          </td>
+        </tr>
+      `).join('') || '<tr><td colspan="6" class="muted">暂无订单</td></tr>';
+    }
+
+    document.getElementById('refresh').onclick = () => load().catch((err) => alert(err.message));
+    document.getElementById('status').onchange = () => load().catch((err) => alert(err.message));
+    document.getElementById('export').onclick = async () => {
+      const token = tokenInput.value.trim();
+      const status = document.getElementById('status').value;
+      const res = await fetch('/admin/api/orders/export' + (status ? `?status=${status}` : ''), {
+        headers: { 'X-Admin-Token': token },
+      });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'orders.csv';
+      a.click();
+    };
+    document.getElementById('list').onclick = async (event) => {
+      const shipId = event.target.getAttribute('data-ship');
+      const completeId = event.target.getAttribute('data-complete');
+      try {
+        if (shipId) {
+          const trackingNo = document.querySelector(`[data-track="${shipId}"]`).value;
+          await api(`/admin/api/orders/${shipId}/ship`, { method: 'POST', body: JSON.stringify({ trackingNo }) });
+          await load();
+        }
+        if (completeId) {
+          await api(`/admin/api/orders/${completeId}/complete`, { method: 'POST', body: '{}' });
+          await load();
+        }
+      } catch (err) {
+        alert(err.message);
+      }
+    };
+    load().catch((err) => { document.getElementById('hint').textContent = err.message; });
+  </script>
+</body>
+</html>

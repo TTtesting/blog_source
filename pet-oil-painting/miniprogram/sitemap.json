@@ -1,0 +1,4 @@
+{
+  "desc": "宠物油画定制",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

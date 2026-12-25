@@ -1,0 +1,9 @@
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; }
+.brush {
+  width: 120rpx; height: 120rpx; border-radius: 50%;
+  border: 8rpx solid #3f3126; border-top-color: #c9a227;
+  animation: spin 1s linear infinite; margin-bottom: 32rpx;
+}
+.title { font-size: 36rpx; margin-bottom: 12rpx; }
+.status { margin-top: 16rpx; }
+@keyframes spin { to { transform: rotate(360deg); } }

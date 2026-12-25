@@ -1,0 +1,6 @@
+<view class="page center">
+  <view class="brush"></view>
+  <view class="title">画师正在落笔</view>
+  <view class="muted">预计等待 {{eta}} 秒，请稍候</view>
+  <view class="muted status">{{statusText}}</view>
+</view>

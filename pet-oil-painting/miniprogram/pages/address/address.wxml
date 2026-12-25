@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="card item" wx:for="{{addresses}}" wx:key="id" data-item="{{item}}" bindtap="pick">
+    <view>{{item.name}} {{item.phone}}</view>
+    <view class="muted">{{item.region}} {{item.detail}}</view>
+  </view>
+  <view class="section-title">新增地址</view>
+  <input class="card field" placeholder="收件人" value="{{form.name}}" data-key="name" bindinput="onInput" />
+  <input class="card field" placeholder="手机号" value="{{form.phone}}" data-key="phone" bindinput="onInput" />
+  <input class="card field" placeholder="省市区" value="{{form.region}}" data-key="region" bindinput="onInput" />
+  <input class="card field" placeholder="详细地址" value="{{form.detail}}" data-key="detail" bindinput="onInput" />
+  <button class="btn-primary" bindtap="save">保存地址</button>
+  <button class="btn-ghost wxaddr" bindtap="fromWechat">使用微信地址</button>
+</view>

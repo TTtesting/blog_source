@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="tabs">
+    <view class="tab {{status === item.id ? 'active' : ''}}" wx:for="{{tabs}}" wx:key="id" data-id="{{item.id}}" bindtap="switchTab">{{item.name}}</view>
+  </view>
+  <view class="card order" wx:for="{{orders}}" wx:key="id" data-id="{{item.id}}" bindtap="openDetail">
+    <image src="{{item.previewUrl}}" mode="aspectFill" />
+    <view class="meta">
+      <view>{{item.sizeName}} · {{item.frameName}}</view>
+      <view class="gold">¥{{item.priceYuan}}</view>
+      <view class="muted">{{item.statusText}}</view>
+    </view>
+  </view>
+  <view class="muted empty" wx:if="{{!orders.length}}">暂无订单</view>
+</view>

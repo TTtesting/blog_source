@@ -1,0 +1,16 @@
+<view class="page" wx:if="{{order}}">
+  <image class="preview" src="{{order.previewUrl}}" mode="aspectFit" />
+  <view class="card block">
+    <view>状态：{{order.statusText}}</view>
+    <view>{{order.sizeName}} · {{order.frameName}}</view>
+    <view class="gold">¥{{order.priceYuan}}</view>
+    <view class="muted" wx:if="{{order.remark}}">备注：{{order.remark}}</view>
+  </view>
+  <view class="card block">
+    <view>{{order.address.name}} {{order.address.phone}}</view>
+    <view class="muted">{{order.address.region}} {{order.address.detail}}</view>
+    <view wx:if="{{order.trackingNo}}">物流单号：{{order.trackingNo}}</view>
+  </view>
+  <button class="btn-primary" wx:if="{{order.status === 'pending_pay'}}" bindtap="repay">重新支付</button>
+  <button class="btn-ghost" wx:if="{{order.status === 'pending_pay'}}" bindtap="cancel">取消订单</button>
+</view>

@@ -1,0 +1,28 @@
+<view class="page home">
+  <swiper class="banner" indicator-dots autoplay circular interval="4000">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image class="banner-img" src="{{item.after}}" mode="aspectFill" />
+      <view class="banner-caption">{{item.title}}</view>
+    </swiper-item>
+  </swiper>
+
+  <view class="hero card">
+    <view class="brand">把毛孩子画进古典肖像</view>
+    <view class="muted">上传照片，生成油画，装框寄到家</view>
+    <button class="btn-primary start" bindtap="goCreate">开始制作我的宠物油画</button>
+  </view>
+
+  <view class="section-title">成品案例</view>
+  <view class="cases">
+    <view class="case card" wx:for="{{cases}}" wx:key="id">
+      <view class="pair">
+        <image src="{{item.before}}" mode="aspectFill" />
+        <image src="{{item.after}}" mode="aspectFill" />
+      </view>
+      <view class="case-meta">
+        <text>{{item.name}}</text>
+        <text class="muted">原照 / 油画</text>
+      </view>
+    </view>
+  </view>
+</view>

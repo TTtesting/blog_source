@@ -1,0 +1,7 @@
+.tabs { display: flex; gap: 12rpx; overflow: auto; margin-bottom: 20rpx; }
+.tab { padding: 10rpx 18rpx; border-radius: 999rpx; border: 1rpx solid #3f3126; white-space: nowrap; }
+.tab.active { border-color: #c9a227; color: #c9a227; }
+.order { display: flex; gap: 16rpx; margin-bottom: 16rpx; }
+.order image { width: 140rpx; height: 180rpx; border-radius: 12rpx; }
+.meta { display: flex; flex-direction: column; gap: 8rpx; }
+.empty { text-align: center; margin-top: 80rpx; }
